@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blackwood Method - Content & Email Automation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'blackwood-blue': '#2563eb',
+                        'blackwood-dark': '#1e293b',
+                        'blackwood-light': '#f8fafc'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-blue-50 min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-blackwood-dark mb-4">
+                <span class="bg-gradient-to-r from-blackwood-blue to-purple-600 bg-clip-text text-transparent">
+                    Content & Email Automation
+                </span>
+            </h1>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                Generate high-quality marketing content and email campaigns using AI. 
+                Designed for established companies seeking professional, results-driven content.
+            </p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="grid lg:grid-cols-2 gap-8">
+            <!-- Input Form -->
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+                <h2 class="text-2xl font-semibold text-blackwood-dark mb-6">Create Content</h2>
+                
+                <form id="contentForm" class="space-y-6">
+                    <!-- Content Type -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Content Type</label>
+                        <select id="contentType" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blackwood-blue focus:border-transparent">
+                            <option value="email">Email Campaign</option>
+                            <option value="social">Social Media Post</option>
+                            <option value="blog">Blog Post</option>
+                            <option value="ad_copy">Advertisement Copy</option>
+                        </select>
+                    </div>
+
+                    <!-- Topic -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Topic</label>
+                        <input type="text" id="topic" placeholder="e.g., New product launch, Industry insights, Company update" 
+                               class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blackwood-blue focus:border-transparent">
+                    </div>
+
+                    <!-- Target Audience -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Target Audience</label>
+                        <input type="text" id="targetAudience" placeholder="e.g., C-level executives, Marketing managers, Small business owners" 
+                               class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blackwood-blue focus:border-transparent">
+                    </div>
+
+                    <!-- Tone -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Tone</label>
+                        <select id="tone" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blackwood-blue focus:border-transparent">
+                            <option value="professional">Professional</option>
+                            <option value="friendly">Friendly</option>
+                            <option value="authoritative">Authoritative</option>
+                            <option value="casual">Casual</option>
+                        </select>
+                    </div>
+
+                    <!-- Key Points -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Key Points (Optional)</label>
+                        <textarea id="keyPoints" rows="3" placeholder="Enter key points, one per line..."
+                                  class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blackwood-blue focus:border-transparent"></textarea>
+                    </div>
+
+                    <!-- Length -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Length</label>
+                        <select id="length" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blackwood-blue focus:border-transparent">
+                            <option value="short">Short (50-150 words)</option>
+                            <option value="medium">Medium (150-300 words)</option>
+                            <option value="long">Long (300-500 words)</option>
+                        </select>
+                    </div>
+
+                    <!-- Generate Button -->
+                    <button type="submit" id="generateBtn" 
+                            class="w-full bg-gradient-to-r from-blackwood-blue to-purple-600 text-white py-3 px-6 rounded-lg font-medium hover:shadow-lg transform hover:scale-105 transition-all duration-200">
+                        Generate Content
+                    </button>
+                </form>
+            </div>
+
+            <!-- Output Area -->
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+                <h2 class="text-2xl font-semibold text-blackwood-dark mb-6">Generated Content</h2>
+                
+                <!-- Loading State -->
+                <div id="loadingState" class="hidden text-center py-12">
+                    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blackwood-blue mx-auto mb-4"></div>
+                    <p class="text-gray-600">Generating your content...</p>
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="text-center py-12 text-gray-500">
+                    <div class="text-6xl mb-4">✨</div>
+                    <p class="text-lg">Your AI-generated content will appear here</p>
+                    <p class="text-sm mt-2">Fill out the form and click "Generate Content" to get started</p>
+                </div>
+
+                <!-- Generated Content -->
+                <div id="contentOutput" class="hidden">
+                    <div class="bg-gray-50 rounded-lg p-6 mb-4">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="font-semibold text-blackwood-dark">Generated Content</h3>
+                            <button id="copyBtn" class="text-blackwood-blue hover:text-purple-600 text-sm font-medium">
+                                Copy to Clipboard
+                            </button>
+                        </div>
+                        <div id="generatedText" class="text-gray-700 whitespace-pre-wrap leading-relaxed"></div>
+                    </div>
+                    
+                    <!-- Metadata -->
+                    <div id="contentMetadata" class="text-sm text-gray-500 space-y-1">
+                        <!-- Metadata will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Error State -->
+                <div id="errorState" class="hidden text-center py-12">
+                    <div class="text-red-500 text-6xl mb-4">⚠️</div>
+                    <p class="text-red-600 font-medium">Something went wrong</p>
+                    <p id="errorMessage" class="text-gray-600 text-sm mt-2"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Templates Section -->
+        <div class="mt-12 bg-white rounded-2xl shadow-lg p-8">
+            <h2 class="text-2xl font-semibold text-blackwood-dark mb-6">Quick Start Templates</h2>
+            <div class="grid md:grid-cols-3 gap-6" id="templatesContainer">
+                <!-- Templates will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // API Base URL
+        const API_BASE = '/api';
+
+        // DOM Elements
+        const form = document.getElementById('contentForm');
+        const generateBtn = document.getElementById('generateBtn');
+        const loadingState = document.getElementById('loadingState');
+        const emptyState = document.getElementById('emptyState');
+        const contentOutput = document.getElementById('contentOutput');
+        const errorState = document.getElementById('errorState');
+        const generatedText = document.getElementById('generatedText');
+        const contentMetadata = document.getElementById('contentMetadata');
+        const copyBtn = document.getElementById('copyBtn');
+        const templatesContainer = document.getElementById('templatesContainer');
+
+        // Form submission
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await generateContent();
+        });
+
+        // Copy to clipboard
+        copyBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(generatedText.textContent);
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => {
+                copyBtn.textContent = 'Copy to Clipboard';
+            }, 2000);
+        });
+
+        // Generate content function
+        async function generateContent() {
+            // Show loading state
+            showState('loading');
+            generateBtn.disabled = true;
+            generateBtn.textContent = 'Generating...';
+
+            try {
+                // Collect form data
+                const formData = {
+                    content_type: document.getElementById('contentType').value,
+                    topic: document.getElementById('topic').value,
+                    target_audience: document.getElementById('targetAudience').value,
+                    tone: document.getElementById('tone').value,
+                    length: document.getElementById('length').value,
+                    key_points: document.getElementById('keyPoints').value
+                        .split('\n')
+                        .map(point => point.trim())
+                        .filter(point => point.length > 0)
+                };
+
+                // Validate required fields
+                if (!formData.topic || !formData.target_audience) {
+                    throw new Error('Please fill in all required fields');
+                }
+
+                // Make API request
+                const response = await fetch(`${API_BASE}/generate-content`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'Failed to generate content');
+                }
+
+                if (data.success) {
+                    displayGeneratedContent(data.content, data.metadata);
+                } else {
+                    throw new Error(data.error || 'Unknown error occurred');
+                }
+
+            } catch (error) {
+                showError(error.message);
+            } finally {
+                generateBtn.disabled = false;
+                generateBtn.textContent = 'Generate Content';
+            }
+        }
+
+        // Display generated content
+        function displayGeneratedContent(content, metadata) {
+            generatedText.textContent = content;
+            
+            // Display metadata
+            contentMetadata.innerHTML = `
+                <div>Content Type: ${metadata.content_type}</div>
+                <div>Word Count: ${metadata.word_count}</div>
+                <div>Generated: ${new Date(metadata.generated_at).toLocaleString()}</div>
+            `;
+
+            showState('content');
+        }
+
+        // Show different states
+        function showState(state) {
+            // Hide all states
+            loadingState.classList.add('hidden');
+            emptyState.classList.add('hidden');
+            contentOutput.classList.add('hidden');
+            errorState.classList.add('hidden');
+
+            // Show requested state
+            switch (state) {
+                case 'loading':
+                    loadingState.classList.remove('hidden');
+                    break;
+                case 'content':
+                    contentOutput.classList.remove('hidden');
+                    break;
+                case 'error':
+                    errorState.classList.remove('hidden');
+                    break;
+                default:
+                    emptyState.classList.remove('hidden');
+            }
+        }
+
+        // Show error
+        function showError(message) {
+            document.getElementById('errorMessage').textContent = message;
+            showState('error');
+        }
+
+        // Load templates
+        async function loadTemplates() {
+            try {
+                const response = await fetch(`${API_BASE}/content-templates`);
+                const templates = await response.json();
+
+                let templatesHTML = '';
+                
+                // Email templates
+                if (templates.email_templates) {
+                    templates.email_templates.forEach(template => {
+                        templatesHTML += createTemplateCard(template, 'email');
+                    });
+                }
+
+                // Social templates
+                if (templates.social_templates) {
+                    templates.social_templates.forEach(template => {
+                        templatesHTML += createTemplateCard(template, 'social');
+                    });
+                }
+
+                // Blog templates
+                if (templates.blog_templates) {
+                    templates.blog_templates.slice(0, 1).forEach(template => {
+                        templatesHTML += createTemplateCard(template, 'blog');
+                    });
+                }
+
+                templatesContainer.innerHTML = templatesHTML;
+
+                // Add click handlers for templates
+                document.querySelectorAll('.template-card').forEach(card => {
+                    card.addEventListener('click', () => {
+                        const templateData = JSON.parse(card.dataset.template);
+                        applyTemplate(templateData);
+                    });
+                });
+
+            } catch (error) {
+                console.error('Failed to load templates:', error);
+            }
+        }
+
+        // Create template card HTML
+        function createTemplateCard(template, type) {
+            return `
+                <div class="template-card border border-gray-200 rounded-lg p-4 cursor-pointer hover:shadow-md hover:border-blackwood-blue transition-all duration-200"
+                     data-template='${JSON.stringify({...template, type})}'>
+                    <h3 class="font-semibold text-blackwood-dark mb-2">${template.name}</h3>
+                    <p class="text-sm text-gray-600 mb-3">${template.description}</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">${type.charAt(0).toUpperCase() + type.slice(1)}</span>
+                        <span class="text-xs text-blackwood-blue font-medium">Use Template</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Apply template to form
+        function applyTemplate(template) {
+            document.getElementById('contentType').value = template.type;
+            document.getElementById('tone').value = template.suggested_tone;
+            
+            if (template.key_points) {
+                document.getElementById('keyPoints').value = template.key_points.join('\n');
+            }
+
+            // Scroll to form
+            document.getElementById('contentForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadTemplates();
+        });
+    </script>
+</body>
+</html>
